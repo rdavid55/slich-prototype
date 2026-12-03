@@ -1,16 +1,250 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>СЛИЧ — согласование протоколов</title>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СЛИЧ — согласование протоколов</title>
 <style>
-:root{color-scheme:light;--ink:#172e2c;--green:#006552;--line:#c4d2cc;--paper:#f5f7f3;--dim:#435d53}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:30px clamp(16px,4vw,55px) 65px}header{border-bottom:2px solid var(--ink);padding-bottom:22px;display:flex;align-items:end;justify-content:space-between;gap:15px}.brand{font-size:clamp(34px,6vw,65px);font-weight:750;line-height:1;letter-spacing:-.06em}header p{max-width:34em;margin:0}h1{font-size:clamp(25px,3vw,39px);line-height:1.13;margin:31px 0 10px}h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;margin:18px 0 8px}p{margin:8px 0}label{font-weight:550;display:block}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:8px 10px;color:var(--ink);background:white;border:1px solid #aebfb7;border-radius:4px}input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3px solid #da9d1c;outline-offset:2px}button{border:1px solid var(--green);background:#fff;color:var(--green);padding:9px 14px;border-radius:4px;cursor:pointer;font-weight:650}button.main{background:var(--green);color:white}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}.toolbar select{width:auto;max-width:100%}.toolbar label{margin-right:2px}.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.sheet,.result,details.help{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 15px}.fields label{font-size:14px}.fields label input{margin-top:5px}.block{border-top:1px solid var(--line);padding-top:12px}.result{margin:22px 0;background:#e8f4ec;border-color:#94b6a4}.result.warn{background:#fff4db;border-color:#caa259}.numbers{border-collapse:collapse;width:100%;margin:16px 0;max-width:850px}.numbers th,.numbers td{text-align:right;border-bottom:1px solid var(--line);padding:7px}.numbers th:first-child,.numbers td:first-child{text-align:left}.small{color:var(--dim);font-size:14px}summary{cursor:pointer;font-weight:650}.metas{font-size:14px;font-weight:550;color:var(--green)}#note{min-height:74px}#msg{min-height:1.4em;font-size:14px;color:var(--green)}.help{margin:12px 0} .help p{max-width:82ch}.scroll{overflow-x:auto}@media(max-width:720px){.panes{grid-template-columns:1fr}header{display:block}header p{margin-top:13px}.fields{gap:9px}.sheet{padding:14px}.numbers{font-size:13px}}@media print{body{background:white}main{padding:0}.toolbar,details,.panes,#msg,button,.noprint{display:none}.result{break-inside:avoid}.brand{font-size:28px}textarea{border:0}}
-</style></head>
-<body><main><header><div class="brand">СЛИЧ</div><p>Цифровой сервис согласования измерений в цепочке поставок<br><span class="small">Команда «Соавторы» · Учебный прототип ДВФУ</span></p></header>
-<h1>Приёмка линии сортировки упаковки</h1><p>Сопоставьте документы изготовителя и площадки. Все приведённые испытания и пороги модельные. Файл работает на вашем устройстве без подключения к сети.</p>
-<div class="toolbar"><label for="scenario">Ситуация</label><select id="scenario"><option value="joint">Совместный прогон С-12</option><option value="factory">Завод и площадка</option><option value="border">Пограничный прогон С-13</option><option value="missing">Неполная запись С-14</option></select><button id="reset">Восстановить пример</button><button id="import">Открыть файл данных</button><input id="file" type="file" hidden accept="application/json,.json"></div>
-<details class="help"><summary>Условия заказа и правила решения</summary><p>Участок выделяет ПЭТ из смешанной упаковки. В учебной программе на ПЭТ приходится от 25 до 35 % входной массы. Предполагаются два выхода, отсутствие накопления материала и одинаковая основа массы. Числа отражают нетто-массы потока, а массу ПЭТ получают из контрольного разбора. Изготовитель с оператором сверяют две записи одного совместного прогона. У заводского и площадочного испытаний могут быть разные условия.</p><p>Q = 60 × вход, кг / (1 000 × минуты). Чистота P = 100 × ПЭТ в продукте / продукт. Извлечение R = 100 × ПЭТ в продукте / ПЭТ на входе. Невязка = 100 × |вход − продукт − остаток| / вход, предел 1 %. Пороги Q, P и R — 1,90 т/ч, 94 % и 85 %. Учебные полуширины интервала — 0,02 т/ч, 0,60 и 1,00 процентного пункта. Нижняя граница не ниже порога означает прохождение критерия. Если верхняя граница ниже порога, критерий не выполнен. Пересечение порога требует дополнительного контроля.</p><p>Сервис предлагает решение. Стороны сохраняют первичные документы и самостоятельно утверждают протокол. Для реального договора нужно согласовать методы отбора проб, неопределённости и правила решения.</p></details>
-<div class="panes"><section class="sheet" id="left"></section><section class="sheet" id="right"></section></div>
-<section class="result" aria-live="polite" id="result"><p class="metas">Предложение по протоколу</p><h2 id="status"></h2><p id="reason"></p><div class="scroll"><table class="numbers"><thead><tr><th>Показатель</th><th>Изготовитель</th><th>Площадка</th><th>Порог программы</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="next"></p></section>
-<label for="note">Комментарий ответственного и ссылка на первичный документ</label><textarea id="note" placeholder="Например, какую ведомость запросить и кто её предоставит"></textarea>
-<div class="toolbar"><button class="main" id="protocol">Скачать протокол .txt</button><button id="save">Сохранить данные .json</button><button id="print">Печать решения</button></div><p id="msg" role="status"></p></main>
+:root {
+  color-scheme: light;
+  --canvas: #eff2e9;
+  --surface: #fff;
+  --ink: #162d29;
+  --muted: #4c625a;
+  --line: #d3ddd4;
+  --field-line: #84998d;
+  --forest: #143630;
+  --lime: #d8f6a0;
+  --font: "Open Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 16px/1.5 var(--font);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--canvas); }
+main { width: min(1512px, calc(100% - 64px)); margin-inline: auto; padding: 26px 0 42px; }
+p, h1, h2, h3 { margin: 0; }
+header {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 394px);
+  align-items: end; gap: 28px; padding: 24px clamp(24px, 4vw, 58px) 31px;
+  min-height: 211px; background: var(--forest); color: #f6f9ee; border-radius: 22px;
+}
+header::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 52%;
+  background: linear-gradient(90deg, var(--forest), transparent 49%),
+    repeating-linear-gradient(90deg, transparent 0 30px, #ffffff1b 30px 31px),
+    repeating-linear-gradient(0deg, transparent 0 30px, #ffffff1b 30px 31px);
+}
+.wordmark { display: flex; align-items: center; gap: 10px; color: var(--lime); font-size: 15px; font-weight: 800; letter-spacing: .07em; }
+.symbol { display: inline-flex; gap: 3px; align-items: center; height: 24px; }
+.symbol::before, .symbol::after { content: ""; border: 2px solid currentColor; width: 10px; height: 14px; border-radius: 2px; transform: skewY(-18deg); }
+.symbol::after { height: 19px; }
+.brand { display: inline-block; }
+header h1 { margin-top: 16px; max-width: 20ch; font-size: clamp(29px, 4.1vw, 56px); letter-spacing: -.055em; line-height: 1.03; font-weight: 760; }
+header p { margin-top: 13px; max-width: 51ch; color: #d9e8dc; font-size: 14px; }
+.flow { align-self: stretch; position: relative; display: grid; align-content: center; gap: 15px; padding-left: 32px; font-size: 13px; }
+.flow::before { content: ""; position: absolute; inset: 24% auto 24% 14px; border-left: 1px solid #91b19e; }
+.flow-sources { display: grid; gap: 6px; justify-items: start; }
+.flow-item { position: relative; display: flex; align-items: center; gap: 9px; width: fit-content; min-height: 36px; border-radius: 7px; padding: 6px 12px; background: #20453d; color: #edf5e6; border: 1px solid #648779; }
+.flow-item::before { content: ""; position: absolute; right: 100%; width: 18px; border-top: 1px solid #91b19e; }
+.flow-item i { width: 10px; height: 12px; border: 1px solid currentColor; border-radius: 1px; opacity: .8; }
+.flow-result { background: var(--lime); color: #1c3b28; font-weight: 750; border-color: var(--lime); }
+.flow-result i { width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 0; transform: rotate(-45deg) translateY(-2px); }
+.controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 19px 0 16px; }
+.scenario-field { display: grid; gap: 5px; width: min(100%, 335px); font-size: 13px; font-weight: 700; }
+input, select, textarea, button { font: inherit; }
+select, input:not([type="file"]), textarea {
+  width: 100%; color: var(--ink); background: #fbfcf8;
+  border: 1px solid var(--field-line); border-radius: 7px; padding: 8px 10px;
+}
+select { min-height: 43px; font-size: 14px; font-weight: 650; }
+input:not([type="file"]) { min-height: 39px; font-size: 14px; }
+input[inputmode="decimal"], .numbers td { font-variant-numeric: tabular-nums; }
+input[inputmode="decimal"] { font-family: var(--mono); }
+:where(input, select, textarea, button, summary, a, .scroll):focus-visible {
+  outline: 3px solid #1f765d; outline-offset: 3px;
+}
+input:hover, select:hover, textarea:hover { border-color: #3c695b; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+button {
+  min-height: 43px; padding: 8px 13px; color: #244b3e; background: #fff;
+  border: 1px solid #869a8e; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+button:hover { background: #e6efe4; border-color: #4c7864; }
+button.main { background: var(--forest); color: #f8fff8; border-color: var(--forest); }
+button.main:hover { background: #245247; border-color: #245247; }
+#file[hidden] { display: none; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(336px, .49fr); align-items: start; gap: 17px; }
+.records { grid-area: 1 / 1; min-width: 0; }
+.panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sheet, .result, .notes, .help { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; min-width: 0; }
+.sheet { padding: clamp(12px, 1.4vw, 20px); }
+.sheet h2 { margin: 1px 0 13px; font-size: clamp(17px, 1.55vw, 23px); line-height: 1.2; letter-spacing: -.035em; }
+.sheet h2::before { content: ""; display: block; width: 25px; height: 4px; background: #3a7260; border-radius: 3px; margin-bottom: 11px; }
+#right h2::before { background: #a7c77b; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; }
+.fields label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #344c43; font-size: 12px; line-height: 1.3; font-weight: 650; min-width: 0; }
+.sheet .fields:first-of-type label:last-child { grid-column: 1 / -1; }
+.block { border-top: 1px solid var(--line); margin: 15px 0 10px; padding-top: 9px; font-size: 12px; letter-spacing: .03em; color: #415b50; }
+.result {
+  --state-fill: #e8f4dc; --state-ink: #23462d;
+  grid-area: 1 / 2; overflow: hidden;
+}
+.result[data-state="review"] { --state-fill: #fff0cf; --state-ink: #57380a; }
+.result[data-state="error"] { --state-fill: #fae9e4; --state-ink: #773423; }
+.verdict { padding: 17px 18px 16px; background: var(--state-fill); color: var(--state-ink); }
+.metas { font-size: 12px; font-weight: 750; margin-bottom: 7px; letter-spacing: .025em; }
+#status { font-size: clamp(19px, 1.9vw, 27px); line-height: 1.14; letter-spacing: -.035em; }
+#reason { margin-top: 8px; font-size: 13px; line-height: 1.4; max-width: 56ch; }
+.scroll { overflow-x: auto; margin: 0 16px; }
+.numbers { border-collapse: collapse; display: grid; width: 100%; margin-top: 10px; font-size: 12px; }
+.numbers thead, .numbers tbody { display: block; }
+.numbers tr { display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 3px 5px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.numbers thead tr { padding-bottom: 5px; }
+.numbers th, .numbers td { text-align: left; min-width: 0; }
+.numbers th { color: #435d51; font-weight: 700; }
+.numbers td { font-family: var(--mono); font-size: clamp(10px, 1vw, 13px); font-weight: 650; }
+.numbers th[scope="row"] { grid-column: 1 / -1; color: var(--ink); font-size: 12px; }
+.numbers td:last-child { font-family: var(--font); font-weight: 550; color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.next { padding: 12px 17px 15px; font-size: 13px; line-height: 1.5; }
+.notes { margin-top: 12px; padding: 15px clamp(12px, 1.4vw, 20px) 10px; }
+.notes label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+#note { display: block; min-height: 64px; resize: vertical; font-size: 14px; }
+.notes .toolbar { margin-top: 10px; }
+#msg { color: #234c36; font-size: 13px; margin-top: 7px; }
+#msg:empty { margin: 0; }
+.help { margin-top: 12px; padding: 11px 15px; font-size: 14px; }
+summary { cursor: pointer; font-weight: 700; }
+.help p { margin: 10px 0 0; max-width: 78ch; color: #3b5249; }
+.foot { padding: 14px 0 0; font-size: 12px; color: var(--muted); }
+.foot p + p { margin-top: 3px; }
+@media (min-width: 1061px) {
+  .result { position: sticky; top: 16px; }
+}
+@media (max-width: 1060px) {
+  main { width: min(900px, calc(100% - 40px)); }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .records, .result { grid-area: auto; }
+  .numbers td { font-size: 12px; }
+  .numbers tr { grid-template-columns: 1.6fr repeat(3, 1fr); }
+  .numbers th[scope="row"] { grid-column: 1; }
+  .numbers thead .visually-hidden { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+}
+@media (max-width: 610px) {
+  main { width: calc(100% - 24px); padding: 12px 0 27px; }
+  header { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 22px 18px; border-radius: 15px; gap: 16px; }
+  header::before { inset-inline-start: 28%; }
+  header h1 { margin-top: 13px; }
+  .flow { gap: 9px; padding-left: 16px; font-size: 11px; }
+  .flow::before { left: 3px; }
+  .flow-item { min-height: 29px; gap: 6px; padding: 3px 6px; }
+  .flow-item::before { width: 13px; }
+  .controls { align-items: flex-start; flex-direction: column; padding: 14px 0 11px; }
+  .scenario-field { width: 100%; }
+  .controls .toolbar { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .numbers tr { grid-template-columns: 1fr 1fr .9fr; }
+  .numbers th[scope="row"] { grid-column: 1 / -1; }
+  .numbers thead .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .numbers td { font-size: 11px; }
+}
+@media print {
+  :root { background: #fff; }
+  body { background: #fff; }
+  main { width: 100%; padding: 0; }
+  header { display: block; min-height: 0; padding: 0 0 12px; color: #162d29; background: #fff; border-radius: 0; }
+  header h1 { font-size: 26px; }
+  header p, .wordmark { color: #162d29; }
+  .flow, .controls, .help, .panes, #msg, .toolbar, .foot { display: none; }
+  .workspace { display: block; }
+  .result { break-inside: avoid; position: static; }
+  .notes { padding: 12px; }
+  #note { border: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="wordmark"><span class="symbol" aria-hidden="true"></span><span class="brand">СЛИЧ</span></div>
+      <h1>Приёмка линии сортировки упаковки</h1>
+      <p>Сопоставьте протоколы изготовителя и площадки и проверьте, достаточно ли данных для согласования.</p>
+    </div>
+    <div class="flow" aria-label="Протоколы изготовителя и площадки проходят общую сверку">
+      <div class="flow-sources">
+        <span class="flow-item"><i aria-hidden="true"></i>Заводской протокол</span>
+        <span class="flow-item"><i aria-hidden="true"></i>Протокол площадки</span>
+      </div>
+      <span class="flow-item flow-result"><i aria-hidden="true"></i>Сверка результатов</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <label class="scenario-field" for="scenario">Ситуация
+      <select id="scenario">
+        <option value="joint">Совместный прогон С-12</option>
+        <option value="factory">Завод и площадка</option>
+        <option value="border">Пограничный прогон С-13</option>
+        <option value="missing">Неполная запись С-14</option>
+      </select>
+    </label>
+    <div class="toolbar">
+      <button id="reset">Восстановить пример</button>
+      <button id="import">Открыть файл данных</button>
+      <input id="file" type="file" hidden accept="application/json,.json">
+    </div>
+  </div>
+
+  <div class="workspace">
+    <section class="result" id="result" aria-labelledby="status">
+      <div class="verdict" aria-live="polite" aria-atomic="true">
+        <p class="metas">Предложение по протоколу</p>
+        <h2 id="status"></h2>
+        <p id="reason"></p>
+      </div>
+      <div class="scroll">
+        <table class="numbers" role="table" aria-label="Сравнение результатов с порогами программы">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th class="visually-hidden" scope="col" role="columnheader">Показатель</th>
+              <th scope="col" role="columnheader">Завод</th>
+              <th scope="col" role="columnheader">Площадка</th>
+              <th scope="col" role="columnheader">Порог</th>
+            </tr>
+          </thead>
+          <tbody id="metrics" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <div class="next"><strong>Следующее действие</strong><p id="next"></p></div>
+    </section>
+
+    <div class="records">
+      <div class="panes"><section class="sheet" id="left"></section><section class="sheet" id="right"></section></div>
+      <section class="notes">
+        <label for="note">Комментарий к протоколу</label>
+        <textarea id="note" placeholder="Например, какую ведомость запросить и кто её предоставит"></textarea>
+        <div class="toolbar">
+          <button class="main" id="protocol">Скачать протокол .txt</button>
+          <button id="save">Сохранить данные .json</button>
+          <button id="print">Печать решения</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </section>
+      <details class="help">
+        <summary>Условия заказа и правила решения</summary>
+        <p>Участок выделяет ПЭТ из смешанной упаковки. В учебной программе на ПЭТ приходится от 25 до 35 % входной массы. Предполагаются два выхода, отсутствие накопления материала и одинаковая основа массы. Числа отражают нетто-массы потока, а массу ПЭТ получают из контрольного разбора. Изготовитель с оператором сверяют две записи одного совместного прогона. У заводского и площадочного испытаний могут быть разные условия.</p>
+        <p>Q = 60 × вход, кг / (1 000 × минуты). Чистота P = 100 × ПЭТ в продукте / продукт. Извлечение R = 100 × ПЭТ в продукте / ПЭТ на входе. Невязка = 100 × |вход − продукт − остаток| / вход, предел 1 %. Пороги Q, P и R — 1,90 т/ч, 94 % и 85 %. Учебные полуширины интервала — 0,02 т/ч, 0,60 и 1,00 процентного пункта. Нижняя граница не ниже порога означает прохождение критерия. Если верхняя граница ниже порога, критерий не выполнен. Пересечение порога требует дополнительного контроля.</p>
+        <p>Сервис предлагает решение. Стороны сохраняют первичные документы и самостоятельно утверждают протокол. Для реального договора нужно согласовать методы отбора проб, неопределённости и правила решения.</p>
+      </details>
+    </div>
+  </div>
+  <footer class="foot">
+    <p>Команда «Соавторы», ДВФУ</p>
+    <p>Учебный прототип. Данные и пороги модельные. Сервис работает без подключения к сети.</p>
+  </footer>
+</main>
 <script>
 'use strict';
 const textFields=[['doc','Номер протокола'],['lot','Партия'],['window','Интервал (код прогона)'],['config','Конфигурация линии'],['method','Методика'],['basis','Основа массы'],['source','Весовой лист / разбор состава']];
@@ -41,11 +275,45 @@ function read(){return sides.map(s=>Object.fromEntries(allFields.map(([k])=>[k,$
 function fill(pair){sides.forEach((s,i)=>allFields.forEach(([k])=>$(s+'-'+k).value=pair[i][k]??''));refresh()}
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 const rows=[['q','Производительность, т/ч','не ниже 1,90'],['p','Чистота ПЭТ в продукте, %','не ниже 94'],['r','Извлечение ПЭТ, %','не ниже 85'],['d','Невязка баланса, %','до 1']];
-function refresh(){const d=decision(read());$('status').textContent=d.title;$('result').classList.toggle('warn',d.title!=='Передать на согласование');$('reason').textContent=d.reason;$('next').textContent='Следующее действие. '+d.next;$('metrics').replaceChildren();for(const [k,l,t] of rows){let tr=document.createElement('tr');for(const val of [l,...d.calc.map(z=>fmt(z[k])+(band[k]&&Number.isFinite(z[k])?' ± '+fmt(band[k]):'')),t]){let td=document.createElement('td');td.textContent=val;tr.append(td)}$('metrics').append(tr)}$('msg').textContent=''}
+function refresh() {
+ const report = decision(read());
+ const result = $('result');
+ const errors = ['Ошибка исходных данных', 'Порог не выполнен'];
+ result.setAttribute('data-state', errors.includes(report.title) ? 'error'
+  : report.title === 'Передать на согласование' ? 'ready' : 'review');
+ $('status').textContent = report.title;
+ $('reason').textContent = report.reason;
+ $('next').textContent = report.next;
+
+ const metrics = $('metrics');
+ metrics.replaceChildren();
+ for (const [key, label, threshold] of rows) {
+  const row = document.createElement('tr');
+  row.setAttribute('role', 'row');
+  const heading = document.createElement('th');
+  heading.setAttribute('scope', 'row');
+  heading.setAttribute('role', 'rowheader');
+  heading.textContent = label;
+  row.append(heading);
+  for (const value of [...report.calc.map(item => {
+   const uncertainty = band[key] && Number.isFinite(item[key]) ? ' ± ' + fmt(band[key]) : '';
+   return fmt(item[key]) + uncertainty;
+  }), threshold]) {
+   const cell = document.createElement('td');
+   cell.setAttribute('role', 'cell');
+   cell.textContent = value;
+   row.append(cell);
+  }
+  metrics.append(row);
+ }
+ $('msg').textContent = '';
+}
 function exportText(){const pair=read(),d=decision(pair);return ['СЛИЧ. Протокол сверки учебного заказа','Модельные данные. Команда «Соавторы».',...pair.flatMap((x,i)=>['',names[i],...allFields.map(([k,l])=>l+': '+(x[k]||'нет данных')),...rows.map(([k,l,t])=>l+': '+fmt(d.calc[i][k])+(band[k]&&Number.isFinite(d.calc[i][k])?' ± '+fmt(band[k]):'')+'; '+t)]),'','Статус: '+d.title,d.reason,d.next,'Комментарий: '+($('note').value.trim()||'не указан')].join('\n')}
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function reset(){fill(inputs($('scenario').value));$('note').value=''}
 sides.forEach(makeFields);$('scenario').onchange=reset;$('reset').onclick=reset;$('import').onclick=()=>$('file').click();$('print').onclick=()=>window.print();$('protocol').onclick=()=>download('СЛИЧ_протокол.txt','\uFEFF'+exportText(),'text/plain;charset=utf-8');$('save').onclick=()=>download('СЛИЧ_данные.json',JSON.stringify({format:'slich-1',scenario:$('scenario').value,records:read(),note:$('note').value},null,2),'application/json');
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error();let j=JSON.parse(await f.text());if(j.format!=='slich-1'||!Array.isArray(j.records)||j.records.length!==2||!j.records.every(x=>x&&allFields.every(([k])=>Object.hasOwn(x,k)&&['string','number'].includes(typeof x[k])&&String(x[k]).length<=180))||typeof j.note!=='string'||j.note.length>6000||!['joint','factory','border','missing'].includes(j.scenario))throw Error();$('scenario').value=j.scenario;fill(j.records);$('note').value=j.note;$('msg').textContent='Данные открыты.'}catch{$('msg').textContent='Файл не распознан. Выберите JSON, сохранённый в СЛИЧ. Текущие записи сохранены на экране.'}finally{e.target.value=''}};
 $('note').maxLength=6000;reset();
-</script></body></html>
+</script>
+</body>
+</html>
